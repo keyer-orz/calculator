@@ -10,7 +10,7 @@
     "watch": "tsc --watch"
   },
   "devDependencies": {
-    "keyerext": "file:../../packages/keyerext",
+    "keyerext": "file:../../keyer/packages/keyerext",
     "typescript": "^5.0.0"
   }
 }
