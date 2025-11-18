@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@types/react": "^18.0.0",
-    "keyerext": "file:../../keyer/packages/keyerext",
+    "keyerext": "file:../../keyerext",
     "typescript": "^5.0.0"
   },
   "peerDependencies": {
