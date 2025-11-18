@@ -10,7 +10,11 @@
     "watch": "tsc --watch"
   },
   "devDependencies": {
+    "@types/react": "^18.0.0",
     "keyerext": "file:../../keyer/packages/keyerext",
     "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
   }
 }

@@ -1,5 +1,5 @@
+import React from 'react'
 import { IExtension, ICommand, ExtensionResult } from 'keyerext'
-declare const React: any
 
 class CalculatorExtension implements IExtension {
   enabledPreview = true
