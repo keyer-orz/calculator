@@ -18,17 +18,10 @@ jobs:
       - name: Install deps
         run: npm install
 
-      - name: Prepare env
-        run: echo "TAG=${GITHUB_REF_NAME}" >> $GITHUB_ENV
-
       - name: Package extension
         run: npm run pkg
 
-      - name: Rename package
-        run: mv release/calculator.tar.gz release/release-${TAG}.tar.gz
-
-      # 创建 Release + 上传打包文件
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
         with:
-          files: release/release-${{ env.TAG }}.tar.gz
+          files: release/release.tar.gz
