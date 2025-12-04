@@ -7,7 +7,8 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsc --watch",
-    "build": "tsc"
+    "build": "tsc",
+    "pkg": "npm run build && keyerext-pack"
   },
   "devDependencies": {
     "keyerext": "git+https://github.com/keyer-orz/keyerext.git",
@@ -19,5 +20,9 @@
   "peerDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
-  }
+  },
+  "files": [
+    "dist/**/*",
+    "assets/**/*"
+  ]
 }

@@ -13,24 +13,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 根据你的项目进行编译，这里举例 npm
       - name: Install deps
         run: npm install
 
-      - name: Build project
-        run: npm run build
+      - name: Prepare env
+        run: echo "TAG=${GITHUB_REF_NAME}" >> $GITHUB_ENV
 
-      # 打包产物
-      - name: Zip artifacts
-        run: |
-          mkdir output
-          cp -r dist/* output/
-          zip -r release.zip output
+      - name: Package extension
+        run: npm run pkg
 
-      # 创建 Release + 上传 zip
+      - name: Rename package
+        run: mv release/calculator.tar.gz release/release-${TAG}.tar.gz
+
+      # 创建 Release + 上传打包文件
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
         with:
-          files: release.zip
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          files: release/release-${{ env.TAG }}.tar.gz
