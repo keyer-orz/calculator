@@ -10,7 +10,7 @@
     "build": "tsc"
   },
   "devDependencies": {
-    "keyerext": "file:../../keyer/keyerext",
+    "keyerext": "git+https://github.com/keyer-orz/keyerext.git",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
     "@types/node": "^20.0.0",
